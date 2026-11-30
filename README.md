@@ -38,7 +38,7 @@ An Old Nintendo 3DS / 2DS control scheme is available, but performance and compa
 - **Graphics:** normal **400×240**, **800×240 wide**, and stereoscopic 3D modes. Additional graphics settings include scene-resolution scaling and sharpness options, effects, and draw-distance controls.
 - **Audio:** music, ambient sound, voices, footsteps, and interface effects. OpenDSP is linked into the application; no separate proprietary DSP firmware dump is needed.
 
-**Known limitation:** Warden anti-cheat is not implemented. A server that requires it may reject or disconnect the client.
+**Warden anti-cheat:** the client cannot answer WardenWin — its checks attest the 32-bit 1.12 client's memory and files, which a 3DS has neither of — so it declares an **Intel Mac** to realmd (arch `x86`, os `OSX`; `proto3ds/source/login.cpp`). A realm that runs Warden for Windows clients only (vMaNGOS with `Warden.WinEnabled = 1` and `Warden.OSXEnabled = 0`; SoloCraft is one) then creates no Warden session at all and the login proceeds normally. A realm that also scans Mac clients (`Warden.OSXEnabled = 1`) still needs a server-side exemption for the account. The PC tool declares the same platform with `w3dlogin ... --osx`, and `net/tests/run_osdecl.sh` checks both declarations on the wire.
 
 ## Requirements
 
